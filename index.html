@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Campus Facility Reservation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="topbar">
+        <div>
+          <h1>Campus Facility Reservation</h1>
+        </div>
+        <div id="userInfo" class="small"></div>
+      </div>
+
+      <div id="authBox" class="card">
+        <h3>Login or Sign Up</h3>
+        <div id="loginForm">
+          <label>Username</label>
+          <input id="loginUser" type="text" placeholder="username" />
+          <label>Password</label>
+          <input id="loginPass" type="password" placeholder="password" />
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button id="btnLogin">Login</button>
+            <button id="showSignup" class="btn-ghost">Sign up</button>
+          </div>
+        </div>
+
+        <div id="signupForm" class="hidden">
+          <label>Choose a username</label>
+          <input id="signupUser" type="text" placeholder="e.g. jdelaCruz" />
+          <label>Create a password</label>
+          <input id="signupPass" type="password" placeholder="password" />
+          <label>Display name (Full name)</label>
+          <input id="signupName" type="text" placeholder="Juan Dela Cruz" />
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button id="btnSignup">Create account</button>
+            <button id="showLogin" class="btn-ghost">Back to login</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="app" class="hidden">
+        <div class="grid">
+          <div>
+            <div class="card">
+              <h3>Facilities</h3>
+              <div id="facilityList"></div>
+            </div>
+
+            <div class="card">
+              <h3>Make a Booking</h3>
+              <div class="small muted">Selected facility: <span id="selectedFacilityName">(none)</span></div>
+
+              <label>Date</label>
+              <input id="date" type="date" />
+
+              <label>From</label>
+              <input id="from" type="time" />
+
+              <label>To</label>
+              <input id="to" type="time" />
+
+              <label>Purpose / Notes</label>
+              <textarea id="purpose" rows="3" placeholder="e.g. Group presentation"></textarea>
+
+              <div style="margin-top:10px;display:flex;gap:8px">
+                <button id="btnBook">Submit Booking</button>
+                <button id="btnClear" class="btn-ghost">Clear</button>
+              </div>
+
+              <div style="margin-top:10px" class="small muted" id="availabilityInfo">
+                Choose a facility and date to see availability.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <h3>Reservations</h3>
+                <div class="small">
+                  Showing: 
+                  <select id="filterUser">
+                    <option value="all">All</option>
+                    <option value="mine">My bookings</option>
+                  </select>
+                </div>
+              </div>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Facility</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>By</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="reservationsTbody"></tbody>
+              </table>
+            </div>
+
+            <!-- ADMIN PANEL -->
+            <div id="adminPanel" class="card hidden">
+              <h3>Admin Panel</h3>
+              <div class="small muted">Approve or reject pending bookings</div>
+              <hr>
+              <h3>Manage Facilities</h3>
+              <button id="btnAddFacility">+ Add New Facility</button>
+
+              <div id="facilityEditor" class="hidden" style="margin-top:15px;padding:15px;background:#f9f9f9;border-radius:8px">
+                <input id="facId" placeholder="ID (e.g. R102)" style="width:48%" />
+                <input id="facName" placeholder="Name (e.g. Room 102)" style="width:48%;margin-left:4%" />
+                <input id="facDesc" placeholder="Description" style="width:100%;margin-top:8px" />
+                <input id="facImg" placeholder="Image URL (optional)" style="width:100%;margin-top:8px" />
+                <div style="margin-top:10px">
+                  <button id="btnSaveFacility">Save Facility</button>
+                  <button id="btnCancelFacility" class="btn-ghost">Cancel</button>
+                </div>
+              </div>
+
+              <div id="currentFacilities" style="margin-top:20px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

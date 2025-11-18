@@ -1,0 +1,137 @@
+/* Simple styles using float for layout */
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f0f0;
+  margin: 0;
+  color: #333333;
+}
+
+.wrap {
+  width: 1100px;
+  margin: 20px auto;
+  padding: 18px;
+}
+
+.card {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #cccccc;
+  margin-bottom: 18px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.muted {
+  color: #777777;
+}
+
+/* Clearfix */
+.grid::after,
+.facility::after,
+.topbar::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Grid layout (float) */
+.grid > div:first-child {
+  float: left;
+  width: 320px;
+}
+.grid > div:last-child {
+  float: left;
+  width: 730px;
+  margin-left: 15px;
+}
+
+/* Facility item */
+.facility {
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #eeeeee;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.facility:hover {
+  background: #f8f8f8;
+}
+.facility img {
+  float: left;
+  width: 76px;
+  height: 56px;
+  border-radius: 8px;
+  margin-right: 12px;
+  object-fit: cover;
+}
+
+label {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #cccccc;
+  box-sizing: border-box;
+}
+
+button {
+  background: blue;
+  color: white;
+  border: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-ghost {
+  background: white;
+  color: blue;
+  border: 1px solid #cccccc;
+}
+
+table {
+  width: 100%;
+  border: 1px solid black;
+  margin-top: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+th, td {
+  padding: 8px;
+  border: 1px solid black;
+  font-size: 14px;
+  text-align: left;
+}
+
+.status {
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: inline-block;
+}
+.pending   { background: #ffffcc; color: #666600; }
+.approved  { background: #ccffcc; color: #006600; }
+.rejected  { background: #ffcccc; color: #990000; }
+
+.topbar {
+  margin-bottom: 10px;
+}
+.topbar > div:first-child { float: left; }
+.topbar > div:last-child  { float: right; }
+
+.small { font-size: 13px; color: #777777; }
+.hidden { display: none; }
+.actions button { margin-right: 6px; }
+.center { text-align: center; }
